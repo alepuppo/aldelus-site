@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALDELUS · Field utilities with no subscription</title>
+  <meta name="description" content="Offline utility apps by ALDELUS: reliable field math and client-ready PDFs. Pay once, no subscription, no account.">
+  <link rel="alternate" hreflang="pt-BR" href="../index.html">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="es" href="../es/index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon-180.png">
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1C1C19;
+      --border: #2E2E29;
+      --text: #F6F5F2;
+      --muted: #A8A29A;
+      --stone: #D8D5CD;
+      --copper: #C86D3B;
+      --steel: #3A7D8C;
+      --teal: #58A8BA;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .nav-links a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .lang-switch a,
+    .lang-switch span {
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .lang-switch a {
+      color: var(--muted);
+    }
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--text);
+    }
+    .lang-switch .active {
+      background: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    footer a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .hero {
+      padding: 52px 0 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      max-width: 720px;
+    }
+    .lead {
+      color: var(--stone);
+      font-size: 1.06rem;
+      max-width: 660px;
+      margin: 0 0 24px;
+    }
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .dot-copper::before,
+    .dot-stone::before,
+    .dot-teal::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .dot-copper::before { background: var(--copper); }
+    .dot-stone::before { background: var(--stone); }
+    .dot-teal::before { background: var(--steel); }
+    section { padding: 38px 0; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .section-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--stone); font-size: 0.94rem; }
+    .card-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .card-links a { color: var(--teal); text-decoration: none; }
+    .card-links a:hover,
+    .card-links a:focus-visible { text-decoration: underline; }
+    .sub-band {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+    .compact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .compact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .compact-item strong { color: var(--text); }
+    .compact-item a { color: var(--teal); text-decoration: none; }
+    .compact-item a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html" aria-label="ALDELUS home">
+        <img src="../assets/aldelus-logo-escuro-transparente.svg" alt="ALDELUS">
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#apps">Apps</a>
+          <a href="#suporte">Support</a>
+        </nav>
+        <div class="lang-switch" role="navigation" aria-label="Language"><a href="../index.html" hreflang="pt">PT</a><span class="active" aria-current="page">EN</span><a href="../es/index.html" hreflang="es">ES</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Strategy · UX · Software Engineering</p>
+      <h1>Trade tools with exact math and client-ready PDFs.</h1>
+      <p class="lead">Focused mobile utilities for service pros and owners in the US, Canada, Australia and New Zealand. Pay once. No subscription. No account. Works offline.</p>
+      <div class="pillars" aria-label="ALDELUS pillars">
+        <span class="dot-copper">Business</span>
+        <span class="dot-stone">Field UX</span>
+        <span class="dot-teal">Precision Engineering</span>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="section-head">
+        <h2>Available in English</h2>
+        <p class="section-note">Support and privacy policies per app.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <p class="card-tag">Pool care</p>
+            <h3>PoolCalc</h3>
+            <p>Water chemistry dosing (FC/CYA and LSI), shopping lists and client visit PDFs in A4 or US Letter, metric or imperial.</p>
+          </div>
+          <div class="card-links">
+            <a href="../calc-piscina/en/support.html">Support</a>
+            <a href="../calc-piscina/en/privacy.html">Privacy</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="sub-band">
+      <div class="section-head">
+        <h2>Brazil-only utilities (pt-BR)</h2>
+        <p class="section-note">Apps built specifically for Brazilian standards and regulations.</p>
+      </div>
+      <div class="compact-list">
+          <div class="compact-item"><strong>CalcBTU</strong> <a href="../calc-btu/support.html">Support</a> <a href="../calc-btu/privacy.html">Privacy</a></div>
+          <div class="compact-item"><strong>CalcSolar</strong> <a href="../calc-solar/support.html">Support</a> <a href="../calc-solar/privacy.html">Privacy</a></div>
+          <div class="compact-item"><strong>Romaneio Certo</strong> <a href="../romaneio-certo/support.html">Support</a> <a href="../romaneio-certo/privacy.html">Privacy</a></div>
+      </div>
+    </section>
+
+    <footer id="suporte">
+      <div><strong>ALDELUS</strong> · No data collected. Everything stays on your device.</div>
+      <div>Contact: <a href="mailto:support@aldelus.com">support@aldelus.com</a></div>
+    </footer>
+  </main>
+</body>
+</html>
