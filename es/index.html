@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ALDELUS · Herramientas de oficio sin suscripción</title>
   <meta name="description" content="Aplicaciones utilitarias de ALDELUS: cálculo exacto y reporte en PDF. Paga una sola vez, sin suscripción, sin registro y sin internet.">
-  <link rel="alternate" hreflang="pt-BR" href="../index.html">
-  <link rel="alternate" hreflang="en" href="../en/index.html">
-  <link rel="alternate" hreflang="es" href="./index.html">
-  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <link rel="canonical" href="https://alepuppo.github.io/aldelus-site/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://alepuppo.github.io/aldelus-site/">
+  <link rel="alternate" hreflang="en" href="https://alepuppo.github.io/aldelus-site/en/">
+  <link rel="alternate" hreflang="es" href="https://alepuppo.github.io/aldelus-site/es/">
+  <link rel="alternate" hreflang="x-default" href="https://alepuppo.github.io/aldelus-site/">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon-180.png">
@@ -256,6 +257,12 @@
     .compact-item strong { color: var(--text); }
     .compact-item a { color: var(--teal); text-decoration: none; }
     .compact-item a:hover { text-decoration: underline; }
+    .card-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+    .card-head h3 { margin: 0; }
+    .card-head .card-tag { margin: 0 0 2px; }
+    .app-icon { width: 52px; height: 52px; flex: none; display: block; }
+    .compact-item .app-icon { width: 32px; height: 32px; }
+    @media (min-width: 560px) { .card-head { flex-direction: column; align-items: flex-start; } }
   </style>
 </head>
 <body>
@@ -294,8 +301,13 @@
       <div class="grid">
         <article class="card">
           <div>
-            <p class="card-tag">Piscinas y albercas</p>
-            <h3>CalcPiscina</h3>
+            <div class="card-head">
+              <img class="app-icon" src="../assets/icones/calc-piscina.svg" alt="" width="52" height="52">
+              <div>
+                <p class="card-tag">Piscinas y albercas</p>
+                <h3>CalcPiscina</h3>
+              </div>
+            </div>
             <p>Dosificación química, índice de equilibrio del agua y reporte de visita en PDF, listo para trabajar sin señal.</p>
           </div>
           <div class="card-links">
@@ -311,9 +323,9 @@
         <p class="section-note">Aplicaciones diseñadas para normas técnicas de Brasil.</p>
       </div>
       <div class="compact-list">
-          <div class="compact-item"><strong>CalcBTU</strong> <a href="../calc-btu/support.html">Soporte</a> <a href="../calc-btu/privacy.html">Privacidad</a></div>
-          <div class="compact-item"><strong>CalcSolar</strong> <a href="../calc-solar/support.html">Soporte</a> <a href="../calc-solar/privacy.html">Privacidad</a></div>
-          <div class="compact-item"><strong>Romaneio Certo</strong> <a href="../romaneio-certo/support.html">Soporte</a> <a href="../romaneio-certo/privacy.html">Privacidad</a></div>
+          <div class="compact-item"><img class="app-icon" src="../assets/icones/calc-btu.svg" alt="" width="32" height="32"><strong>BTUCalc</strong> <a href="../calc-btu/support.html">Soporte</a> <a href="../calc-btu/privacy.html">Privacidad</a></div>
+          <div class="compact-item"><img class="app-icon" src="../assets/icones/calc-solar.svg" alt="" width="32" height="32"><strong>CalcSolar</strong> <a href="../calc-solar/support.html">Soporte</a> <a href="../calc-solar/privacy.html">Privacidad</a></div>
+          <div class="compact-item"><img class="app-icon" src="../assets/icones/romaneio-certo.svg" alt="" width="32" height="32"><strong>Romaneio Certo</strong> <a href="../romaneio-certo/support.html">Soporte</a> <a href="../romaneio-certo/privacy.html">Privacidad</a></div>
       </div>
     </section>
 

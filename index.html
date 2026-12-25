@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ALDELUS · Ferramentas de ofício sem mensalidade</title>
   <meta name="description" content="Aplicativos utilitários da ALDELUS: cálculo rigoroso e orçamento em PDF. Pague uma vez, sem mensalidade, sem cadastro e sem internet.">
-  <link rel="alternate" hreflang="pt-BR" href="./index.html">
-  <link rel="alternate" hreflang="en" href="./en/index.html">
-  <link rel="alternate" hreflang="es" href="./es/index.html">
-  <link rel="alternate" hreflang="x-default" href="./index.html">
+  <link rel="canonical" href="https://alepuppo.github.io/aldelus-site/">
+  <link rel="alternate" hreflang="pt-BR" href="https://alepuppo.github.io/aldelus-site/">
+  <link rel="alternate" hreflang="en" href="https://alepuppo.github.io/aldelus-site/en/">
+  <link rel="alternate" hreflang="es" href="https://alepuppo.github.io/aldelus-site/es/">
+  <link rel="alternate" hreflang="x-default" href="https://alepuppo.github.io/aldelus-site/">
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon-180.png">
@@ -256,6 +257,12 @@
     .compact-item strong { color: var(--text); }
     .compact-item a { color: var(--teal); text-decoration: none; }
     .compact-item a:hover { text-decoration: underline; }
+    .card-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+    .card-head h3 { margin: 0; }
+    .card-head .card-tag { margin: 0 0 2px; }
+    .app-icon { width: 52px; height: 52px; flex: none; display: block; }
+    .compact-item .app-icon { width: 32px; height: 32px; }
+    @media (min-width: 560px) { .card-head { flex-direction: column; align-items: flex-start; } }
   </style>
 </head>
 <body>
@@ -294,8 +301,13 @@
       <div class="grid">
         <article class="card">
           <div>
-            <p class="card-tag">Piscinas</p>
-            <h3>CalcPiscina</h3>
+            <div class="card-head">
+              <img class="app-icon" src="./assets/icones/calc-piscina.svg" alt="" width="52" height="52">
+              <div>
+                <p class="card-tag">Piscinas</p>
+                <h3>CalcPiscina</h3>
+              </div>
+            </div>
             <p>Dosagem química, índice de equilíbrio da água e relatório de visita em PDF.</p>
           </div>
           <div class="card-links">
@@ -305,8 +317,13 @@
         </article>
         <article class="card">
           <div>
-            <p class="card-tag">Climatização</p>
-            <h3>CalcBTU</h3>
+            <div class="card-head">
+              <img class="app-icon" src="./assets/icones/calc-btu.svg" alt="" width="52" height="52">
+              <div>
+                <p class="card-tag">Climatização</p>
+                <h3>BTUCalc</h3>
+              </div>
+            </div>
             <p>Carga térmica por ambiente e orçamento em PDF para instalação de ar-condicionado.</p>
           </div>
           <div class="card-links">
@@ -316,8 +333,13 @@
         </article>
         <article class="card">
           <div>
-            <p class="card-tag">Energia solar</p>
-            <h3>CalcSolar</h3>
+            <div class="card-head">
+              <img class="app-icon" src="./assets/icones/calc-solar.svg" alt="" width="52" height="52">
+              <div>
+                <p class="card-tag">Energia solar</p>
+                <h3>CalcSolar</h3>
+              </div>
+            </div>
             <p>Dimensionamento fotovoltaico com base solarimétrica offline e proposta de retorno.</p>
           </div>
           <div class="card-links">
@@ -327,9 +349,14 @@
         </article>
         <article class="card">
           <div>
-            <p class="card-tag">Logística e carga</p>
-            <h3>Romaneio Certo</h3>
-            <p>Conferência de romaneio, diferenças por item e comprovante em PDF no local.</p>
+            <div class="card-head">
+              <img class="app-icon" src="./assets/icones/romaneio-certo.svg" alt="" width="52" height="52">
+              <div>
+                <p class="card-tag">Soja e milho</p>
+                <h3>Romaneio Certo</h3>
+              </div>
+            </div>
+            <p>Confere o desconto do armazém na soja e no milho e mostra a diferença em kg, com a conferência em PDF.</p>
           </div>
           <div class="card-links">
             <a href="./romaneio-certo/support.html">Suporte</a>

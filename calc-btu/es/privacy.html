@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTUCalc · Política de privacidad</title>
+  <meta name="description" content="Qué guarda BTUCalc en tu teléfono, qué no recopila y cómo borrarlo.">
+  <link rel="canonical" href="https://alepuppo.github.io/aldelus-site/calc-btu/es/privacy.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://alepuppo.github.io/aldelus-site/calc-btu/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://alepuppo.github.io/aldelus-site/calc-btu/es/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://alepuppo.github.io/aldelus-site/calc-btu/privacy.html">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-180.png">
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1C1C19;
+      --border: #2E2E29;
+      --text: #F6F5F2;
+      --muted: #A8A29A;
+      --stone: #D8D5CD;
+      --copper: #C86D3B;
+      --steel: #3A7D8C;
+      --teal: #58A8BA;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .nav-links a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .lang-switch a,
+    .lang-switch span {
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .lang-switch a {
+      color: var(--muted);
+    }
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--text);
+    }
+    .lang-switch .active {
+      background: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    footer a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .doc-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    main.doc {
+      padding: 40px 20px 52px;
+    }
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back {
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { text-decoration: underline; }
+    .doc h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.22;
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+    }
+    .doc h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    .doc p, .doc li {
+      color: var(--stone);
+      font-size: 0.98rem;
+    }
+    .doc ul { padding-left: 20px; }
+    .doc li { margin-bottom: 8px; }
+    .doc a { color: var(--teal); text-decoration: none; }
+    .doc a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="doc-wrap nav">
+      <a class="brand" href="../../es/index.html" aria-label="ALDELUS">
+        <img src="../../assets/aldelus-logo-escuro-transparente.svg" alt="ALDELUS">
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="../../es/index.html">Todas las aplicaciones</a>
+          <a href="./support.html">Soporte de BTUCalc</a>
+        </nav>
+        <div class="lang-switch" role="navigation" aria-label="Idioma"><a href="../privacy.html" hreflang="pt">PT</a><span class="active" aria-current="page">ES</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-wrap doc">
+    <div class="doc-top">
+      <a class="back" href="../../es/index.html">&larr; Todas las aplicaciones</a>
+      <a class="back" href="./support.html">Soporte de BTUCalc</a>
+    </div>
+<h1>Política de privacidad de BTUCalc (Español)</h1>
+<p>Última actualización: 18 de diciembre de 2026.</p>
+<p>BTUCalc está hecho para funcionar sin registro y sin internet. <strong>No recopilamos, no guardamos y no compartimos ningún dato tuyo.</strong></p>
+<h2>Lo que queda en tu dispositivo</h2>
+<ul>
+<li>Los ambientes, las medidas, los precios y los presupuestos que creas, con los datos de tus clientes.</li>
+<li>Tus datos de empresa (nombre, CUIT, RUC o RUT, teléfono, logo), que solo se usan para armar los PDF.</li>
+</ul>
+<p>Estos datos quedan guardados solo en tu celular. No tenemos servidor y no tenemos acceso a ellos.</p>
+<h2>Copia de seguridad</h2>
+<p>Cuando tocas "Exportar copia completa", la app crea un archivo y abre la hoja para compartir de tu celular. Tú eliges adónde va (Drive, WhatsApp, correo). El archivo solo sale del dispositivo por decisión tuya.</p>
+<h2>Compras</h2>
+<p>La compra del Pro se hace por Google Play (o por la App Store, en el iPhone). La tienda procesa el pago según su propia política de privacidad. La app solo le pregunta a la tienda si la compra existe. En Android, la app también le pregunta a Google Play si hay una versión nueva; responde la propia Play Store, como en la actualización automática, y la app no envía ningún dato tuyo.</p>
+<h2>Sin anuncios, sin rastreo</h2>
+<p>La app no tiene anuncios, no usa herramientas de análisis ni de rastreo y no pide permiso de ubicación, cámara, contactos ni fotos. El logo se elige con el selector de archivos del sistema.</p>
+<h2>Niños</h2>
+<p>La app no está dirigida a niños y no recopila datos de nadie.</p>
+<h2>Contacto</h2>
+<p>Consultas: <a href="mailto:support@aldelus.com">support@aldelus.com</a>.</p>
+<p>Responsable: ALDELUS.</p>
+  </main>
+
+  <footer class="doc-wrap">
+    <div><strong>ALDELUS</strong> · No recopilamos datos.</div>
+    <div>Contacto: <a href="mailto:support@aldelus.com">support@aldelus.com</a></div>
+  </footer>
+</body>
+</html>
