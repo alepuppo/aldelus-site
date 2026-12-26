@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTUCalc está chegando · ALDELUS</title>
+  <meta name="description" content="BTUCalc, carga térmica e orçamento de ar-condicionado no celular, está chegando. Pague uma vez, sem mensalidade, sem cadastro, funciona sem internet.">
+  <link rel="canonical" href="https://alepuppo.github.io/aldelus-site/btucalc/">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon-180.png">
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1C1C19;
+      --border: #2E2E29;
+      --text: #F6F5F2;
+      --muted: #A8A29A;
+      --stone: #D8D5CD;
+      --copper: #C86D3B;
+      --steel: #3A7D8C;
+      --teal: #58A8BA;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .nav-links a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .lang-switch a,
+    .lang-switch span {
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .lang-switch a {
+      color: var(--muted);
+    }
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--text);
+    }
+    .lang-switch .active {
+      background: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    footer a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .doc-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    main.doc {
+      padding: 40px 20px 52px;
+    }
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back {
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { text-decoration: underline; }
+    .doc h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.22;
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+    }
+    .doc h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    .doc p, .doc li {
+      color: var(--stone);
+      font-size: 0.98rem;
+    }
+    .doc ul { padding-left: 20px; }
+    .doc li { margin-bottom: 8px; }
+    .doc a { color: var(--teal); text-decoration: none; }
+    .doc a:hover { text-decoration: underline; }
+  </style>
+  <style>
+    .soon { display:inline-block; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; color: var(--teal); border:1px solid var(--steel); border-radius:999px; padding:2px 12px; margin: 8px 0 4px; }
+    .hero { display:flex; gap:18px; align-items:center; margin: 18px 0 6px; }
+    .hero img { width:72px; height:72px; border-radius:16px; }
+    .stores { background: var(--surface); border:1px solid var(--border); border-radius:12px; padding: 14px 18px; margin: 22px 0; }
+    .pay { font-weight:600; color: var(--stone); }
+    .note { color: var(--muted); font-size:.92rem; }
+    .lang-jump { margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="doc-wrap nav">
+      <a class="brand" href="../index.html" aria-label="ALDELUS">
+        <img src="../assets/aldelus-logo-escuro-transparente.svg" alt="ALDELUS">
+      </a>
+    </div>
+  </header>
+
+  <main class="doc-wrap doc">
+    <div class="hero">
+      <img src="../assets/icones/calc-btu.svg" alt="">
+      <div>
+        <span class="soon">Em breve · Muy pronto</span>
+        <h1>BTUCalc</h1>
+      </div>
+    </div>
+    <p class="lang-jump"><a href="#es" hreflang="es">Español abajo</a></p>
+
+    <section lang="pt-BR" id="pt">
+      <p>Tudo o que o guia <em>Quantos BTU?</em> faz no papel, o BTUCalc vai fazer no celular, na própria visita: o mesmo método, as mesmas tabelas e as mesmas regras.</p>
+      <p><strong>O app ainda não está nas lojas, e não prometemos data.</strong> Quando sair, os links das lojas aparecem nesta página.</p>
+      <div class="stores" id="lojas">
+        <p><strong>Ainda não está nas lojas.</strong> Volte a esta página: os links do Google Play e da App Store entram aqui no dia do lançamento.</p>
+      </div>
+      <h2>Grátis</h2>
+      <p>O cálculo de BTU de 1 ambiente, na tela. O primeiro PDF sai limpo, para você ver o resultado no seu cliente.</p>
+      <h2>Pro, para o instalador</h2>
+      <ul>
+        <li>vários ambientes no mesmo orçamento;</li>
+        <li>a comparação de 1 split maior com 2 menores, em cada ambiente;</li>
+        <li>os itens de instalação (tubulação por metro, suporte, dreno, mão de obra);</li>
+        <li>o orçamento em PDF com a sua logo;</li>
+        <li>o QR do Pix do sinal e o aceite pelo WhatsApp no próprio PDF;</li>
+        <li>os orçamentos salvos, com o retorno de cada um.</li>
+      </ul>
+      <p class="pay">Pague uma vez, sem mensalidade. Sem cadastro. Funciona sem internet.</p>
+      <p class="note">Estimativas por método simplificado, que não substituem projeto de climatização, manual do aparelho nem norma de instalação.</p>
+    </section>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:32px 0">
+
+    <section lang="es" id="es">
+      <h2>BTUCalc, en español</h2>
+      <p>Una app para el celular que hace las cuentas de la guía <em>¿Cuántas frigorías?</em> con el mismo método: carga por ambiente con sol, techo, personas, aparatos y la temperatura de tu zona, en frigorías o en BTU/h, con la regla rápida de tu país al lado para comparar.</p>
+      <p><strong>Todavía no está en las tiendas, y no prometemos fecha.</strong> Cuando salga, los enlaces de las tiendas van a aparecer en esta página.</p>
+      <div class="stores" id="tiendas">
+        <p><strong>Todavía no está en las tiendas.</strong> Vuelve a esta página: los enlaces de Google Play y App Store van aquí el día del lanzamiento.</p>
+      </div>
+      <h3>Gratis</h3>
+      <p>El cálculo de un ambiente en pantalla. El primer presupuesto en PDF sale limpio, sin el pie de la app.</p>
+      <h3>Pro, para el instalador que presupuesta todos los días</h3>
+      <ul>
+        <li>varios ambientes en el mismo presupuesto;</li>
+        <li>uno o dos equipos: la comparación de 1 split más grande con 2 más chicos;</li>
+        <li>ítems de instalación con tus precios: cañería por metro, soporte, desagüe, punto eléctrico y mano de obra;</li>
+        <li>presupuesto en PDF con tu logo;</li>
+        <li>botón "Aceptar por WhatsApp" en el presupuesto, con la seña;</li>
+        <li>presupuestos guardados, con quién te debe una respuesta.</li>
+      </ul>
+      <p class="pay">Pagas una vez, sin cuota mensual. Sin crear cuenta, y funciona sin internet.</p>
+      <p class="note">Estimaciones por método simplificado, que no reemplazan un proyecto de climatización, el manual del equipo ni la reglamentación de instalación.</p>
+    </section>
+  </main>
+
+  <footer class="doc-wrap">
+    <div><strong>ALDELUS</strong> · Esta página não usa cookies nem coleta dados. Esta página no usa cookies ni recopila datos.</div>
+    <div>Contato · Contacto: <a href="mailto:support@aldelus.com">support@aldelus.com</a></div>
+  </footer>
+</body>
+</html>
