@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deu Nome! · Política de privacidade</title>
+  <meta name="description" content="O que o Deu Nome! guarda no seu aparelho, o que não coleta e como apagar.">
+  <link rel="canonical" href="https://aldelus.com/nomes-a-dois/privacy.html">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon-180.png">
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1C1C19;
+      --border: #2E2E29;
+      --text: #F6F5F2;
+      --muted: #A8A29A;
+      --stone: #D8D5CD;
+      --copper: #C86D3B;
+      --steel: #3A7D8C;
+      --teal: #58A8BA;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+    .nav-links a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .lang-switch a,
+    .lang-switch span {
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .lang-switch a {
+      color: var(--muted);
+    }
+    .lang-switch a:hover,
+    .lang-switch a:focus-visible {
+      color: var(--text);
+    }
+    .lang-switch .active {
+      background: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    footer a {
+      color: var(--stone);
+      text-decoration: none;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    .doc-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    main.doc {
+      padding: 40px 20px 52px;
+    }
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back {
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { text-decoration: underline; }
+    .doc h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.22;
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+    }
+    .doc h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    .doc p, .doc li {
+      color: var(--stone);
+      font-size: 0.98rem;
+    }
+    .doc ul { padding-left: 20px; }
+    .doc li { margin-bottom: 8px; }
+    .doc a { color: var(--teal); text-decoration: none; }
+    .doc a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="doc-wrap nav">
+      <a class="brand" href="../index.html" aria-label="ALDELUS">
+        <img src="../assets/aldelus-logo-escuro-transparente.svg" alt="ALDELUS">
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="../index.html">Todos os aplicativos</a>
+          <a href="./support.html">Suporte do Deu Nome!</a>
+        </nav>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-wrap doc">
+    <div class="doc-top">
+      <a class="back" href="../index.html">&larr; Todos os aplicativos</a>
+      <a class="back" href="./support.html">Suporte do Deu Nome!</a>
+    </div>
+<h1>Política de privacidade do Deu Nome</h1>
+<p>Nós não recebemos nem guardamos os dados que você põe no Deu Nome!. Todas as suas avaliações, nomes digitados e trocas ficam guardados no seu próprio aparelho. Se a cópia de segurança do celular estiver ligada (conta Google ou iCloud), ela pode incluir os dados do app; quem controla isso é você, nos ajustes do aparelho.</p>
+<p>Não há cadastro, senha, servidor na nuvem, anúncios nem ferramentas de análise ou rastreamento. O app fala com a loja de aplicativos (Google Play ou App Store) ao abrir, para saber se você tem o Pro e, no Android, se há versão nova; e quando você compra ou restaura. Se você tocar num link de fonte, licença, lei ou da política de privacidade, o navegador abre o site indicado.</p>
+<p>As trocas entre o casal funcionam offline por código QR ou código de texto colado entre os aparelhos. A câmera só abre quando você toca em "Abrir a câmera", e serve só para ler o código QR do outro celular. O app não tira fotos, não grava e não envia nenhuma imagem. No Android, o leitor de QR é um componente do Google, que pode enviar ao Google dados técnicos do aparelho e do desempenho do leitor, nunca a imagem nem as suas escolhas.</p>
+<p>O nome de quem enviou, o sobrenome do bebê, o nome dos irmãos, os nomes de parentes que você esconde, as anotações e o placar da votação da família são opcionais e ficam no seu celular. O sobrenome e os irmãos não vão no código da troca. O sobrenome só sai no cartão do nome escolhido, no PDF dos finalistas e na mensagem da votação da família, se você mandar. O PDF dos finalistas leva também os irmãos, as anotações e o placar da votação. A votação da família é uma mensagem que você envia pelo app que escolher; o placar é você quem anota. O código por mensagem passa pelo app de mensagens que você escolher. Se você escrever para o suporte, recebemos o seu e-mail e o que você contar.</p>
+<p>O botão Ouvir usa a voz instalada no seu celular. O app entrega a ela só o nome que está na tela, com o sobrenome e os irmãos, se você digitou.</p>
+<p>Backups são arquivos `.zip` gerados localmente por você para guardar onde preferir.</p>
+<p>Contato de suporte e dúvidas: support@aldelus.com · Responsável: ALDELUS</p>
+  </main>
+
+  <footer class="doc-wrap">
+    <div><strong>ALDELUS</strong></div>
+    <div>Contato: <a href="mailto:support@aldelus.com">support@aldelus.com</a></div>
+  </footer>
+</body>
+</html>
